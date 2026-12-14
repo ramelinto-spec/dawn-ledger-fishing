@@ -1,3 +1,9 @@
+// Dawn Ledger — The Glasswater Catch, a fishing game about reading the water before you cast.
+// Spots open and close on a tide clock, a nibble is not yet a bite, and every hooked fish is a
+// tension fight you can lose by reeling at the wrong moment. Twelve species fill the catch
+// ledger, the tackle shop turns good days into better gear, and a quest plus a day clock give
+// each session a shape. This entrypoint packages the static game/ folder and the screenshots,
+// then writes the dossier the judge reads.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -18,6 +24,10 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
+
+const ENTRY_NAME = 'Dawn Ledger — The Glasswater Catch';
+const ENTRY_PITCH = 'tide-clock spots, bite reading, tension fights, and a catch ledger worth filling';
+console.log(`Packaging ${ENTRY_NAME}: ${ENTRY_PITCH}.`);
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
